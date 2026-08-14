@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Attendify - Attendance Management</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">
+                <i class="fa-solid fa-calendar-check"></i>
+            </div>
+            <div>
+                <h2>Attendify</h2>
+                <span>Attendance System</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-menu">
+
+            <a href="#" class="menu-item active">
+                <i class="fa-solid fa-chart-pie"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="#students" class="menu-item">
+                <i class="fa-solid fa-users"></i>
+                <span>Students</span>
+            </a>
+
+            <a href="#attendance" class="menu-item">
+                <i class="fa-solid fa-calendar-days"></i>
+                <span>Attendance</span>
+            </a>
+
+            <a href="#" class="menu-item">
+                <i class="fa-solid fa-chart-line"></i>
+                <span>Reports</span>
+            </a>
+
+            <a href="#" class="menu-item">
+                <i class="fa-solid fa-gear"></i>
+                <span>Settings</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="admin-card">
+                <div class="admin-avatar">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+
+                <div>
+                    <strong>Admin</strong>
+                    <small>Administrator</small>
+                </div>
+
+                <i class="fa-solid fa-ellipsis"></i>
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- HEADER -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button class="mobile-menu" onclick="toggleSidebar()">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Manage and monitor student attendance</p>
+                </div>
+
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="date-box">
+                    <i class="fa-regular fa-calendar"></i>
+                    <span id="currentDate"></span>
+                </div>
+
+                <button class="notification-btn">
+                    <i class="fa-regular fa-bell"></i>
+                    <span></span>
+                </button>
+
+                <div class="profile">
+                    <div class="profile-avatar">A</div>
+
+                    <div class="profile-info">
+                        <strong>Administrator</strong>
+                        <small>Admin</small>
+                    </div>
+
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- CONTENT -->
+        <section class="content">
+
+            <!-- WELCOME -->
+            <div class="welcome-section">
+
+                <div>
+                    <h2>Good Morning, Admin 👋</h2>
+                    <p>Here's what's happening with your attendance today.</p>
+                </div>
+
+                <button class="primary-btn" onclick="openModal()">
+                    <i class="fa-solid fa-plus"></i>
+                    Add Student
+                </button>
+
+            </div>
+
+
+            <!-- STATISTICS -->
+            <div class="stats-grid">
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <div class="stat-icon blue">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+
+                        <span class="stat-label">Total Students</span>
+                    </div>
+
+                    <div class="stat-number" id="totalStudents">0</div>
+
+                    <div class="stat-footer">
+                        <i class="fa-solid fa-arrow-up"></i>
+                        <span>Active students</span>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <div class="stat-icon green">
+                            <i class="fa-solid fa-user-check"></i>
+                        </div>
+
+                        <span class="stat-label">Present Today</span>
+                    </div>
+
+                    <div class="stat-number" id="presentStudents">0</div>
+
+                    <div class="stat-footer green-text">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>Attendance marked</span>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <div class="stat-icon red">
+                            <i class="fa-solid fa-user-xmark"></i>
+                        </div>
+
+                        <span class="stat-label">Absent Today</span>
+                    </div>
+
+                    <div class="stat-number" id="absentStudents">0</div>
+
+                    <div class="stat-footer red-text">
+                        <i class="fa-solid fa-arrow-down"></i>
+                        <span>Need attention</span>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <div class="stat-icon orange">
+                            <i class="fa-solid fa-chart-simple"></i>
+                        </div>
+
+                        <span class="stat-label">Average Attendance</span>
+                    </div>
+
+                    <div class="stat-number" id="averageAttendance">0%</div>
+
+                    <div class="stat-footer orange-text">
+                        <i class="fa-solid fa-chart-line"></i>
+                        <span>Overall performance</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ATTENDANCE SECTION -->
+            <div class="dashboard-grid">
+
+                <!-- ATTENDANCE OVERVIEW -->
+                <div class="card attendance-overview">
+
+                    <div class="card-header">
+
+                        <div>
+                            <h3>Attendance Overview</h3>
+                            <p>Today's attendance summary</p>
+                        </div>
+
+                        <button class="more-btn">
+                            <i class="fa-solid fa-ellipsis"></i>
+                        </button>
+
+                    </div>
+
+                    <div class="attendance-chart">
+
+                        <div class="circle-chart">
+
+                            <div class="circle-inner">
+                                <strong id="attendancePercent">0%</strong>
+                                <span>Present</span>
+                            </div>
+
+                        </div>
+
+                        <div class="chart-legend">
+
+                            <div>
+                                <span class="legend-dot present"></span>
+                                <div>
+                                    <strong id="presentLegend">0</strong>
+                                    <small>Present</small>
+                                </div>
+                            </div>
+
+                            <div>
+                                <span class="legend-dot absent"></span>
+                                <div>
+                                    <strong id="absentLegend">0</strong>
+                                    <small>Absent</small>
+                                </div>
+                            </div>
+
+                            <div>
+                                <span class="legend-dot late"></span>
+                                <div>
+                                    <strong id="lateLegend">0</strong>
+                                    <small>Late</small>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- QUICK ACTION -->
+                <div class="card quick-card">
+
+                    <div class="card-header">
+
+                        <div>
+                            <h3>Quick Actions</h3>
+                            <p>Manage attendance quickly</p>
+                        </div>
+
+                    </div>
+
+                    <button class="quick-action blue-action" onclick="markAllPresent()">
+                        <i class="fa-solid fa-user-check"></i>
+
+                        <div>
+                            <strong>Mark All Present</strong>
+                            <small>Mark every student present</small>
+                        </div>
+
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+
+
+                    <button class="quick-action red-action" onclick="markAllAbsent()">
+                        <i class="fa-solid fa-user-xmark"></i>
+
+                        <div>
+                            <strong>Mark All Absent</strong>
+                            <small>Mark every student absent</small>
+                        </div>
+
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+
+
+                    <button class="quick-action purple-action" onclick="openModal()">
+                        <i class="fa-solid fa-user-plus"></i>
+
+                        <div>
+                            <strong>Add New Student</strong>
+                            <small>Register a new student</small>
+                        </div>
+
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- STUDENTS -->
+            <div class="card students-card" id="students">
+
+                <div class="card-header students-header">
+
+                    <div>
+                        <h3>Student Attendance</h3>
+                        <p>Manage today's attendance records</p>
+                    </div>
+
+                    <div class="table-actions">
+
+                        <div class="search-box">
+
+                            <i class="fa-solid fa-magnifying-glass"></i>
+
+                            <input
+                                type="text"
+                                id="searchInput"
+                                placeholder="Search student..."
+                                oninput="renderStudents()"
+                            >
+
+                        </div>
+
+                        <select id="filterStatus" onchange="renderStudents()">
+
+                            <option value="all">All Status</option>
+                            <option value="present">Present</option>
+                            <option value="absent">Absent</option>
+                            <option value="late">Late</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>Student</th>
+                                <th>Roll No.</th>
+                                <th>Department</th>
+                                <th>Attendance</th>
+                                <th>Today's Status</th>
+                                <th>Action</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="studentTable"></tbody>
+
+                    </table>
+
+                </div>
+
+                <div class="table-footer">
+                    <span id="studentCount">Showing 0 students</span>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- ADD STUDENT MODAL -->
+
+<div class="modal-overlay" id="studentModal">
+
+    <div class="modal">
+
+        <div class="modal-header">
+
+            <div>
+                <h2>Add New Student</h2>
+                <p>Enter student information below</p>
+            </div>
+
+            <button onclick="closeModal()" class="close-btn">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+        </div>
+
+
+        <form id="studentForm">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+
+                    <label>Student Name</label>
+
+                    <input
+                        type="text"
+                        id="studentName"
+                        placeholder="Enter full name"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Roll Number</label>
+
+                    <input
+                        type="text"
+                        id="rollNumber"
+                        placeholder="Enter roll number"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Department</label>
+
+                    <select id="department" required>
+
+                        <option value="">Select Department</option>
+                        <option>Computer Science</option>
+                        <option>Information Technology</option>
+                        <option>Electronics</option>
+                        <option>Mechanical</option>
+                        <option>Civil Engineering</option>
+                        <option>Electrical Engineering</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Email</label>
+
+                    <input
+                        type="email"
+                        id="studentEmail"
+                        placeholder="student@example.com"
+                    >
+
+                </div>
+
+            </div>
+
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    class="secondary-btn"
+                    onclick="closeModal()"
+                >
+                    Cancel
+                </button>
+
+                <button type="submit" class="primary-btn">
+                    <i class="fa-solid fa-plus"></i>
+                    Add Student
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- TOAST -->
+
+<div id="toast" class="toast">
+
+    <i class="fa-solid fa-circle-check"></i>
+
+    <span id="toastMessage">Success</span>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
